@@ -11,7 +11,7 @@ export default function Home() {
     useLockViewportHeight();
 
     return (
-        <main>
+        <main className="bg-background">
             <Header />
             <Hero />
             <Projects />

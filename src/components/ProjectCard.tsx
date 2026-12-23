@@ -24,7 +24,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
             </div>
             <div
                 id="project-description"
-                className="flex h-64 w-full shrink-0 flex-col gap-2"
+                className="flex h-70 w-full shrink-0 flex-col gap-2"
             >
                 <div className="w-full items-center gap-6 lg:grid lg:grid-cols-8">
                     <p className="col-span-6 font-bold lg:text-3xl">
@@ -37,7 +37,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
 
                 <div
                     id="project-details"
-                    className="flex h-full w-full flex-1 flex-col gap-4 lg:grid lg:grid-cols-8 lg:gap-6"
+                    className="flex w-full flex-1 flex-col gap-4 lg:grid lg:h-full lg:grid-cols-8 lg:gap-6"
                 >
                     <div className="flex flex-col gap-2 text-sm lg:col-span-6 lg:gap-4 lg:text-xl">
                         <p>{project.description}</p>

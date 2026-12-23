@@ -1,6 +1,6 @@
 import { projects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -13,11 +13,36 @@ gsap.registerPlugin(ScrollTrigger);
 const Projects = ({}: ProjectsProps) => {
     const projectRef = useRef<HTMLDivElement>(null);
 
+    // 🌟 THE FIX: Track responsive runway height in React state to match the GSAP timeline perfectly
+    const [runwayHeight, setRunwayHeight] = useState<number>(
+        projects.length * 450,
+    );
+
+    // Measure dynamic runway height on mount/resize
+    useEffect(() => {
+        const calculateHeight = () => {
+            const perCard = window.innerWidth >= 1024 ? 450 : 350;
+            const mobileOutroBuffer =
+                window.innerWidth < 1024 ? perCard * 1.5 : 0;
+            setRunwayHeight(projects.length * perCard + mobileOutroBuffer);
+        };
+
+        calculateHeight();
+        window.addEventListener("resize", calculateHeight);
+        return () => window.removeEventListener("resize", calculateHeight);
+    }, []);
+
     useGSAP(
         () => {
-            const previewWindow = document.getElementById("project-preview");
-            const listTrack = document.getElementById("project-list-track");
-            const listWindow = document.getElementById("project-list-window");
+            // 🌟 THE FIX: Using scoped selection instead of document.getElementById
+            const previewWindow =
+                projectRef.current?.querySelector("#project-preview");
+            const listTrack = projectRef.current?.querySelector(
+                "#project-list-track",
+            );
+            const listWindow = projectRef.current?.querySelector(
+                "#project-list-window",
+            );
             const titleWrappers = gsap.utils.toArray(
                 ".project-list-wrapper",
             ) as HTMLElement[];
@@ -25,7 +50,8 @@ const Projects = ({}: ProjectsProps) => {
             if (
                 !previewWindow ||
                 !projectRef.current ||
-                titleWrappers.length === 0
+                titleWrappers.length === 0 ||
+                !listTrack
             )
                 return;
 
@@ -39,6 +65,7 @@ const Projects = ({}: ProjectsProps) => {
 
             const mm = gsap.matchMedia();
 
+            // 💻 DESKTOP LAYOUT (min-width: 1024px)
             mm.add("(min-width: 1024px)", () => {
                 gsap.set(slides, { opacity: 0, pointerEvents: "none" });
                 gsap.set(titleWrappers, { x: 0, fontWeight: "300" });
@@ -50,10 +77,12 @@ const Projects = ({}: ProjectsProps) => {
                         end: () => `+=${dynamicHeight}`,
                         scrub: true,
                         invalidateOnRefresh: true,
+                        markers: true,
                     },
                 });
 
-                const windowCenter = listWindow!.offsetHeight / 2;
+                const windowCenter =
+                    (listWindow as HTMLElement).offsetHeight / 2;
                 gsap.set(listTrack, {
                     y: () =>
                         windowCenter -
@@ -76,6 +105,7 @@ const Projects = ({}: ProjectsProps) => {
                         },
                         slideCenterTime - transitionDuration,
                     );
+
                     tl.to(
                         titleWrappers[index],
                         {
@@ -109,6 +139,7 @@ const Projects = ({}: ProjectsProps) => {
                             },
                             slideCenterTime + (1 - transitionDuration),
                         );
+
                         tl.to(
                             titleWrappers[index],
                             {
@@ -122,32 +153,31 @@ const Projects = ({}: ProjectsProps) => {
                 });
             });
 
+            // 📱 MOBILE LAYOUT (max-width: 1023px)
             mm.add("(max-width: 1023px)", () => {
                 gsap.set(slides, { opacity: 0, pointerEvents: "none" });
 
                 titleWrappers.forEach((title, i) => {
-                    if (i === 0) {
-                        gsap.set(title, { x: 0, fontWeight: "900" });
-                    } else {
-                        gsap.set(title, {
-                            x: -30,
-                            fontWeight: "300",
-                            opacity: 0.5,
-                        });
-                    }
+                    gsap.set(title, {
+                        x: -50,
+                        fontWeight: "300",
+                        opacity: i === 0 ? 0 : 0.5,
+                    });
                 });
 
                 const tl = gsap.timeline({
                     scrollTrigger: {
                         trigger: projectRef.current,
                         start: "96 center",
-                        end: () => `+=${dynamicHeight + 1200}`,
+                        end: () =>
+                            `+=${dynamicHeight + scrollDepthPerCard * 1.5}`,
                         scrub: true,
                         invalidateOnRefresh: true,
                     },
                 });
 
-                const mobileFocusLine = listWindow!.offsetHeight * 0.75;
+                const mobileFocusLine =
+                    (listWindow as HTMLElement).offsetHeight * 0.75;
 
                 gsap.set(listTrack, {
                     y: () =>
@@ -155,46 +185,72 @@ const Projects = ({}: ProjectsProps) => {
                         titleWrappers[0].offsetTop -
                         titleWrappers[0].offsetHeight / 2,
                 });
-                gsap.set(slides[0], { opacity: 1, pointerEvents: "auto" });
 
+                // INTRO ANIMATION
+                tl.to(
+                    slides[0],
+                    {
+                        opacity: 1,
+                        pointerEvents: "auto",
+                        duration: 0.5,
+                        ease: "none",
+                    },
+                    0,
+                );
+
+                tl.to(
+                    titleWrappers[0],
+                    {
+                        x: 0,
+                        opacity: 1,
+                        fontWeight: "900",
+                        duration: 0.5,
+                        ease: "none",
+                    },
+                    0,
+                );
+
+                // MAIN LOOP
                 slides.forEach((slide, index) => {
                     const slideCenterTime = index * timePerSlide + 0.5;
                     const transitionDuration = 0.5;
 
-                    tl.to(
-                        slide,
-                        {
-                            opacity: 1,
-                            pointerEvents: "auto",
-                            duration: transitionDuration,
-                        },
-                        slideCenterTime - transitionDuration,
-                    );
+                    if (index > 0) {
+                        tl.to(
+                            slide,
+                            {
+                                opacity: 1,
+                                pointerEvents: "auto",
+                                duration: transitionDuration,
+                            },
+                            slideCenterTime - transitionDuration,
+                        );
 
-                    tl.to(
-                        titleWrappers[index],
-                        {
-                            x: 0,
-                            opacity: 1,
-                            fontWeight: "900",
-                            ease: "none",
-                            duration: transitionDuration,
-                        },
-                        slideCenterTime - transitionDuration,
-                    );
+                        tl.to(
+                            titleWrappers[index],
+                            {
+                                x: 0,
+                                opacity: 1,
+                                fontWeight: "900",
+                                ease: "none",
+                                duration: transitionDuration,
+                            },
+                            slideCenterTime - transitionDuration,
+                        );
 
-                    tl.to(
-                        listTrack,
-                        {
-                            y: () =>
-                                mobileFocusLine -
-                                titleWrappers[index].offsetTop -
-                                titleWrappers[index].offsetHeight / 2,
-                            ease: "none",
-                            duration: transitionDuration,
-                        },
-                        slideCenterTime - transitionDuration,
-                    );
+                        tl.to(
+                            listTrack,
+                            {
+                                y: () =>
+                                    mobileFocusLine -
+                                    titleWrappers[index].offsetTop -
+                                    titleWrappers[index].offsetHeight / 2,
+                                ease: "none",
+                                duration: transitionDuration,
+                            },
+                            slideCenterTime - transitionDuration,
+                        );
+                    }
 
                     if (index < totalSlides - 1) {
                         tl.to(
@@ -236,7 +292,45 @@ const Projects = ({}: ProjectsProps) => {
                     }
                 });
 
-                tl.to({}, {}, `+=${timePerSlide * 3}`);
+                // OUTRO ANIMATION
+                const finalSlideEndTime =
+                    (totalSlides - 1) * timePerSlide + 0.5;
+                const outroStartTime = finalSlideEndTime + 0.5;
+
+                tl.to(
+                    slides[totalSlides - 1],
+                    {
+                        opacity: 0,
+                        pointerEvents: "none",
+                        duration: 0.5,
+                        ease: "none",
+                    },
+                    outroStartTime,
+                );
+
+                tl.to(
+                    titleWrappers[totalSlides - 1],
+                    {
+                        x: -100,
+                        opacity: 0,
+                        duration: 0.5,
+                        ease: "none",
+                    },
+                    outroStartTime,
+                );
+
+                if (totalSlides > 1) {
+                    tl.to(
+                        titleWrappers[totalSlides - 2],
+                        {
+                            x: -100,
+                            opacity: 0,
+                            duration: 0.5,
+                            ease: "none",
+                        },
+                        outroStartTime,
+                    );
+                }
             });
 
             return () => mm.revert();
@@ -244,25 +338,22 @@ const Projects = ({}: ProjectsProps) => {
         { scope: projectRef },
     );
 
-    const scrollDepthPerCard = 450;
-    const dynamicHeight = projects.length * scrollDepthPerCard;
-
     return (
         <section
             id="projects"
             ref={projectRef}
-            style={{ height: `${dynamicHeight}px` }}
+            style={{ height: `${runwayHeight}px` }}
             className="relative block w-full gap-16 px-6 lg:px-16"
         >
             <div
                 id="projects-frame"
-                className="sticky top-0 block h-[calc(var(--vh,1vh)*100)] w-full overflow-hidden pt-24 pb-8"
+                className="sticky top-0 block h-[calc(var(--vh,1vh)*100)] w-full overflow-hidden pt-15"
             >
                 <div
                     id="projects-heading"
                     className="absolute right-0 z-10 lg:top-24"
                 >
-                    <h2 className="text-4xl font-bold lg:text-8xl">Projects</h2>
+                    <h2 className="text-5xl font-bold lg:text-8xl">Projects</h2>
                 </div>
 
                 <div

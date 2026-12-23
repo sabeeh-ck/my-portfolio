@@ -39,8 +39,20 @@ const Hero = () => {
 
         tl.add(
             Flip.from(state, {
-                scale: true,
+                targets: nameSpan,
+                scale: true, // 🎛️ Allows the div container box to physically contract
                 props: "fontSize,lineHeight",
+                ease: "power1.inOut",
+            }),
+            0,
+        );
+
+        // Smoothly translate the nav links without warping their text structures
+        tl.add(
+            Flip.from(state, {
+                targets: headerLinks,
+                scale: false, // ❌ Prevents the distorted scale(0.45, 1) text warping
+                props: "fontSize,lineHeight", // Fluidly scales the font size directly
                 ease: "power1.inOut",
             }),
             0,
