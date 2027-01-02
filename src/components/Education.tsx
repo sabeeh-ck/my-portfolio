@@ -1,5 +1,7 @@
+import Skills from './Skills'
+
 const Education = () => (
-    <section className="flex flex-col gap-7">
+    <section className="flex flex-col gap-6">
         <h2>Education</h2>
         <p>
             I earned a{' '}

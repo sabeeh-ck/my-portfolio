@@ -1,6 +1,3 @@
-import { Icon } from '@iconify/react'
-import Education from './Education'
-
 type Skill = {
     name: string
     icon: string
@@ -49,7 +46,6 @@ const Skills = () => {
 
     return (
         <section id="skills" className="flex scroll-mt-20 flex-col gap-6">
-            <Education />
             <h2>Skills</h2>
 
             {Object.entries(skills).map(([groupName, groupSkills]) => (
@@ -61,24 +57,12 @@ const Skills = () => {
                     <div className="flex flex-wrap gap-2">
                         {groupSkills.map((skill, i) => (
                             <p key={skill.name}>
-                                {/* <div
-                                    key={skill.name}
-                                    className="border-border bg-surface flex cursor-default items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold md:text-sm lg:text-sm"
-                                    aria-label={skill.name}
-                                    title={skill.name}
-                                > */}
-                                {/*<Icon
-                                        icon={skill.icon}
-                                        width={16}
-                                        height={16}
-                                    />*/}
                                 <span>{skill.name}</span>{' '}
                                 {i < groupSkills.length - 1 ? (
                                     <span>•</span>
                                 ) : (
                                     ''
                                 )}
-                                {/*</div>*/}
                             </p>
                         ))}
                     </div>

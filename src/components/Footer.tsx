@@ -21,7 +21,7 @@ const Footer = ({ darkMode, toggleDarkMode }: FooterProps) => {
     ]
 
     return (
-        <footer className="flex items-center justify-end gap-4">
+        <footer className="absolute right-16 bottom-0 flex w-full items-center justify-end gap-4 py-5">
             {footerButtons.map((button) => (
                 <p key={button.name} onClick={button.onClick}>
                     {button.name}

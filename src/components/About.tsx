@@ -1,7 +1,7 @@
 import Experience from './Experience'
 
 const About = () => (
-    <section className="flex flex-col gap-12">
+    <section>
         <p>
             <span className="font-heading text-lg font-semibold">Hello,</span>{' '}
             I’m a developer who loves creating and building things that solve
@@ -10,7 +10,6 @@ const About = () => (
             experiences. When I’m not tinkering, you’ll probably find me
             learning something new or diving into a creative hobby.
         </p>
-        <Experience />
     </section>
 )
 

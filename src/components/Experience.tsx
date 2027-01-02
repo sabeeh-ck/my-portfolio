@@ -1,7 +1,7 @@
 import { experiences } from '../data/experiences'
 
 const Experience = () => (
-    <section className="flex flex-col gap-7">
+    <section className="flex flex-col gap-6">
         <h2>Experience</h2>
         <div className="flex flex-col gap-6">
             {experiences.map((exp) => (

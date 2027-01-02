@@ -53,7 +53,7 @@ h1 {
 }
 
 h2 {
-    @apply font-heading text-xl font-bold uppercase md:text-xl lg:text-xl;
+    @apply font-heading text-xl font-bold uppercase md:text-xl lg:text-lg;
 }
 
 h3 {

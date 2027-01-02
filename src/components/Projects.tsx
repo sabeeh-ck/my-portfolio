@@ -1,8 +1,8 @@
 import { projects } from '../data/projects'
 
-const ProjectSection = () => (
-    <section id="projects" className="flex scroll-mt-20 flex-col">
-        <h2 className="mb-4">Projects</h2>
+const Projects = () => (
+    <section id="projects" className="flex flex-col gap-6">
+        <h2>Projects</h2>
         <div className="flex flex-col gap-4">
             {projects
                 .sort((a, b) => a.order - b.order)
@@ -20,4 +20,4 @@ const ProjectSection = () => (
     </section>
 )
 
-export default ProjectSection
+export default Projects
