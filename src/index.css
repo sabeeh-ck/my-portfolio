@@ -1,8 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
 @import 'tailwindcss';
 
 @theme {
-    --font-sans: 'Inter', sans-serif;
+    --font-regular: 'Figtree', sans-serif;
+    --font-heading: 'Bricolage Grotesque', sans-serif;
     --color-bg: #fafafa;
     --color-surface: #ffffff;
     --color-border: #ebebeb; /* #e5e5e5 */
@@ -35,7 +36,6 @@
 }
 
 * {
-    /* background-color: #fafafa; */
     box-sizing: border-box;
 }
 
@@ -45,33 +45,21 @@ html {
 }
 
 body {
-    @apply text-text bg-bg font-sans;
+    @apply text-text bg-bg;
 }
 
 h1 {
-    @apply text-2xl font-extrabold md:text-5xl lg:text-5xl;
+    @apply font-heading text-xl font-bold md:text-2xl;
 }
 
 h2 {
-    @apply text-xl font-bold md:text-2xl lg:text-3xl;
+    @apply font-heading text-xl font-bold uppercase md:text-xl lg:text-xl;
 }
 
 h3 {
-    @apply font-semibold md:text-lg lg:text-xl;
+    @apply font-heading font-semibold md:text-lg lg:text-base lg:font-bold;
 }
 
-.button {
-    @apply cursor-pointer rounded-lg px-5 py-3;
-}
-
-.hover-stretch {
-    transition: font-stretch 300ms ease;
-}
-
-.hover-stretch:hover {
-    font-variation-settings:
-        'slnt' 0,
-        'wdth' 150,
-        'GRAD' 0,
-        'ROND' 0;
+p {
+    @apply font-regular;
 }

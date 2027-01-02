@@ -1,22 +1,24 @@
 import type { Project } from '../types'
 
 export const projects: Project[] = [
-    {
-        id: 1,
-        title: 'Personal Portfolio',
-        tagline: '',
-        description:
-            'My own portfolio website showcasing projects, skills and design sense. Built with React, Tailwind CSS & Vite.',
-        startDate: '2025-12',
-        endDate: '2026-01',
-        type: 'personal',
-        techStack: ['react', 'tailwindcss', 'vite'],
-        image: '',
-        liveUrl: '#',
-        repoUrl: 'https://github.com/sabeeh-ck/my-portfolio',
-        status: 'done',
-        order: 99,
-    },
+    // {
+    //     id: 1,
+    //     title: 'My Personal Portfolio',
+    //     tagline: '',
+    //     description:
+    //         'My own portfolio website showcasing projects, skills and design sense. Built with React, Tailwind CSS & Vite.',
+    //     startDate: '2025-12',
+    //     endDate: '2026-01',
+    //     type: 'personal',
+    //     techStack: ['react', 'tailwindcss', 'vite'],
+    //     image: '',
+    //     liveUrl: '#',
+    //     repoUrl: 'https://github.com/sabeeh-ck/my-portfolio',
+    //     status: 'done',
+    //     order: 99,
+    //     oneLine:
+    //         'My own portfolio website showcasing projects, skills and design sense. Built with React, Tailwind CSS & Vite.',
+    // },
     {
         id: 2,
         title: 'toj-menshub.in',
@@ -29,7 +31,9 @@ export const projects: Project[] = [
         image: '',
         liveUrl: 'https://toj-menshub-demo.vercel.app',
         status: 'wip',
-        order: 1,
+        order: 4,
+        oneLine:
+            'A responsive menswear e-commerce website with searchable product listings, filters, Firebase and Cloudinary-powered product management, and WhatsApp-based ordering.',
     },
     {
         id: 3,
@@ -44,6 +48,8 @@ export const projects: Project[] = [
         repoUrl: 'https://github.com/sabeeh-ck/Early_warning',
         status: 'done',
         order: 50,
+        oneLine:
+            'An animal detection and deterrence system with Django and Python that classifies 12+ wildlife species in surveillance footage and provides a dashboard for reviewing alerts and managing incident reports.',
     },
     {
         id: 3,
@@ -60,6 +66,8 @@ export const projects: Project[] = [
         repoUrl: 'https://github.com/sabeeh-ck/MeetSlot',
         status: 'done',
         order: 2,
+        oneLine:
+            'An internal meeting room booking app that helps company staff view real-time availability and prevent double bookings',
     },
     {
         id: 4,
@@ -74,6 +82,8 @@ export const projects: Project[] = [
         liveUrl: 'https://smart-bookmark-app-demo-ck.vercel.app',
         repoUrl: 'https://github.com/sabeeh-ck/MeetSlot',
         status: 'done',
-        order: 3,
+        order: 5,
+        oneLine:
+            'A personal bookmark manager using Next.js and Supabase that supports Google login, private bookmarks, and real-time updates across tabs.',
     },
 ]

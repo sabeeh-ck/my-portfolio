@@ -1,7 +1,34 @@
-export default function Footer() {
+type FooterProps = {
+    darkMode: boolean
+    toggleDarkMode: () => void
+}
+
+const Footer = ({ darkMode, toggleDarkMode }: FooterProps) => {
+    const footerButtons = [
+        {
+            name: 'Change Theme',
+            icon: '',
+            onClick: toggleDarkMode,
+        },
+        {
+            name: 'Translate',
+            icon: '',
+        },
+        {
+            name: 'Version',
+            icon: '',
+        },
+    ]
+
     return (
-        <footer className="text-textmute mt-30 py-4 text-center text-xs">
-            © {new Date().getFullYear()} ck. All rights reserved.
+        <footer className="flex items-center justify-end gap-4">
+            {footerButtons.map((button) => (
+                <p key={button.name} onClick={button.onClick}>
+                    {button.name}
+                </p>
+            ))}
         </footer>
     )
 }
+
+export default Footer

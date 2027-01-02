@@ -1,5 +1,3 @@
-import type { TechKey } from './data/techs'
-
 export type Project = {
     id: number
     title: string
@@ -14,4 +12,24 @@ export type Project = {
     repoUrl?: string
     status: 'done' | 'wip'
     order: number
+    oneLine: string
+}
+
+export type Experience = {
+    org: string
+    orgLink: string
+    loc: string
+    state: string
+    jobTitle: string
+    sDate: string
+    type: 'full' | 'intern' | 'part' | 'self'
+    eDate?: string
+    ongoing?: boolean
+    highlights?: string
+}
+
+export type Social = {
+    name: string
+    url: string
+    value: string
 }
